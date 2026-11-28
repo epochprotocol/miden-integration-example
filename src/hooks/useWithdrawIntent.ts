@@ -86,6 +86,7 @@ export function useWithdrawIntent() {
     // Best-effort — the Miden credit actually lands later, via the status poll.
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ["midenAssets"] });
+      void queryClient.invalidateQueries({ queryKey: ["refund-compacts"] });
     },
   });
 
