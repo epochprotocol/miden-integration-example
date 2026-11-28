@@ -114,3 +114,12 @@ continues until it reaches `RUNS`.
 If both directions return `NO_QUOTE_AVAILABLE`, check the allocator's SIO and
 bridge solver connections. A healthy allocator alone does not establish that
 its bridge solver is reachable or has a quote for the requested token pair.
+
+## Manual EVM refunds
+
+On **Withdraw to Miden**, open **Manual refund** with the EVM wallet that funded
+the intent. Select the Compact from the configured allocator, switch the wallet
+to the Compact’s source chain, and choose **Request and submit refund**. The
+allocator checks eligibility and returns transaction calldata. The wallet asks
+you to approve the transaction. A confirmed refund is shown with its transaction
+hash. The allocator must expose `POST /manual-refund-calldata`.

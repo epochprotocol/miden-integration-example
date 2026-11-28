@@ -1,3 +1,4 @@
+import { ManualRefund } from "../crosschain/ManualRefund";
 import { useEffect, useMemo } from "react";
 import { toast } from "sonner";
 import { useMidenWalletAdapter } from "../../hooks/useMidenWalletAdapter";
@@ -92,6 +93,7 @@ export function WithdrawTab() {
         flowStatus={intentStatus.status}
         isPolling={intentStatus.isPolling}
       />
+      <ManualRefund />
     </div>
   );
 }
