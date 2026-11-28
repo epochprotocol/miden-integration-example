@@ -123,14 +123,3 @@ to the Compact’s source chain, and choose **Request and submit refund**. The
 allocator checks eligibility and returns transaction calldata. The wallet asks
 you to approve the transaction. A confirmed refund is shown with its transaction
 hash. The allocator must expose `POST /manual-refund-calldata`.
-
-### Exercise the manual refund on a local allocator
-
-Set `VITE_TESTNET_ALLOCATOR_URL` to the local allocator in the example app.
-Run the allocator with `NODE_ENV=development` and set
-`MANUAL_REFUND_TEST_SPONSOR` to your EVM test wallet address. Submit an EVM-to-Miden
-intent using that wallet on Ethereum Sepolia, Base Sepolia, or Optimism Sepolia.
-The allocator saves the Compact, then deliberately fails before sending a payout.
-Open **Manual refund** and select that Compact to test the refund. SIO’s automatic
-refund scan skips only failures marked by this test hook. Remove the environment
-variable after testing.
